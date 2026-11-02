@@ -1,0 +1,20 @@
+import { createRequire } from 'node:module';
+import fs from 'node:fs/promises';
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:/Users/itsal/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser = await chromium.launch({headless:true,channel:"msedge"});
+const page = await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8000');
+await page.waitForTimeout(3300);
+await page.screenshot({path:'research/desktop-hero.png'});
+await page.screenshot({path:'research/desktop-full.png',fullPage:true});
+console.log(JSON.stringify({title:await page.title(),errors,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),loaderHidden:await page.locator('#door-loader').isHidden()}));
+await page.setViewportSize({width:390,height:844});
+await page.goto('http://127.0.0.1:8000');
+await page.waitForTimeout(3200);
+await page.screenshot({path:'research/mobile-hero.png'});
+await page.screenshot({path:'research/mobile-full.png',fullPage:true});
+console.log(JSON.stringify({mobileOverflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),errors}));
+await browser.close();
+

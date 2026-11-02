@@ -1,0 +1,3 @@
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);const {chromium}=require('C:/Users/itsal/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto('http://127.0.0.1:8000');await page.waitForTimeout(3200);console.log(await page.evaluate(()=>[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:e.className,x:e.getBoundingClientRect().x,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})).filter(e=>e.right>innerWidth+1||e.x< -1)));await browser.close();

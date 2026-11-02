@@ -1,0 +1,1 @@
+<a class="brand" href="{{ route('home') }}" aria-label="Fix It Now Garage Doors home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>FIX IT <b>NOW</b><small>GARAGE DOORS</small></span></a>
